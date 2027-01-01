@@ -595,11 +595,11 @@ class Handler(http.server.BaseHTTPRequestHandler):
         self.wfile.write(data)
 
     def do_POST(self):
-      if cihaz.istek_isle(self):
-        return
-      self._send(404, "text/plain", b"yok\n")
+        if cihaz.istek_isle(self):
+            return
+        self._send(404, "text/plain", b"yok\n")
   
-      def do_GET(self):
+  def do_GET(self):
         path = self.path.split("?", 1)[0]
         if path in ("/", "/index.html"):
             self._send(200, "text/html; charset=utf-8", status_page())
