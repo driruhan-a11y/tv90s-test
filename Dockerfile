@@ -8,6 +8,7 @@ RUN apt-get update \
 
 WORKDIR /app
 COPY server.py ./
+COPY cihaz.py ./
 COPY assets/ ./assets/
 
 ENV PYTHONUNBUFFERED=1
