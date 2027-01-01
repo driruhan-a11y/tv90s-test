@@ -37,6 +37,7 @@ Ortam degiskenleri (test/esneklik):
 - HTTP: / durum sayfasi (calan ogenin adi dahil), /live.m3u8, /seg_*.ts
 - HLS ciktisi gecici dizinde; kalici durum yok. Tek ffmpeg sureci.
 """
+import cihaz
 import datetime
 import http.server
 import json
@@ -593,7 +594,12 @@ class Handler(http.server.BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(data)
 
-    def do_GET(self):
+    def do_POST(self):
+      if cihaz.istek_isle(self):
+        return
+      self._send(404, "text/plain", b"yok\n")
+  
+      def do_GET(self):
         path = self.path.split("?", 1)[0]
         if path in ("/", "/index.html"):
             self._send(200, "text/html; charset=utf-8", status_page())
