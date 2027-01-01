@@ -599,7 +599,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
             return
         self._send(404, "text/plain", b"yok\n")
   
-  def do_GET(self):
+    def do_GET(self):
         path = self.path.split("?", 1)[0]
         if path in ("/", "/index.html"):
             self._send(200, "text/html; charset=utf-8", status_page())
